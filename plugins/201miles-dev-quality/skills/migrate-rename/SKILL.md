@@ -1,16 +1,15 @@
 ---
-name: migrate-rename
-description: Use when renaming or moving files, modules, or directories without breaking existing imports and references (e.g. 'rename file without breaking imports', 'relocate module with wrappers', 'create MOVED stub', /migrate-rename). Generates backward-compatible wrappers and concise redirection stubs for safe migration. Do NOT use for simple git renames where breaking changes are acceptable.
-license: MIT
-compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
+name: "migrate-rename"
+description: "Use when renaming or moving files, modules, or directories without breaking existing imports and references (e.g. 'rename file without breaking imports', 'relocate module with wrappers', 'create MOVED stub', /migrate-rename). Generates backward-compatible wrappers and concise redirection stubs for safe migration. Do NOT use for simple git renames where breaking changes are acceptable."
+license: "MIT"
+compatibility: "Agent Skills format, usable by any Agent Skills client. No package installs."
 metadata:
-  201miles-source: open201miles/skills@bbb3b464:skills/dev/migrate-rename
-  201miles-version: 1.0.1
-  201miles-category: dev
-  201miles-anthropic-compatible: 'true'
-  201miles-bach-compatible: 'false'
-  201miles-standalone: 'true'
-  201miles-dependencies: '{"tools": [], "services": [], "protocols": [], "python": []}'
+  mile201-source: "open201miles/skills@bbb3b464:skills/dev/migrate-rename"
+  mile201-version: "1.0.1"
+  mile201-category: "dev"
+  mile201-anthropic-compatible: "true"
+  mile201-bach-compatible: "false"
+  mile201-standalone: "true"
 ---
 
 > **English** — Official English version of `migrate-rename`.

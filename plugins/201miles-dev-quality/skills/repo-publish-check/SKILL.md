@@ -1,16 +1,16 @@
 ---
-name: repo-publish-check
-description: Use when auditing a git repository prior to public release or publishing to ensure compliance and zero leaks (e.g. 'check repo before publishing', 'pre-publish audit', 'verify release readiness', /repo-publish-check). Checks privacy boundaries, secrets, licenses, third-party attribution, and documentation state read-only. Do NOT use for performing the actual git push or release (use dev/github-repo-care).
-license: MIT
-compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
+name: "repo-publish-check"
+description: "Use when auditing a git repository prior to public release or publishing to ensure compliance and zero leaks (e.g. 'check repo before publishing', 'pre-publish audit', 'verify release readiness', /repo-publish-check). Checks privacy boundaries, secrets, licenses, third-party attribution, and documentation state read-only. Do NOT use for performing the actual git push or release (use dev/github-repo-care)."
+license: "MIT"
+compatibility: "Agent Skills format, usable by any Agent Skills client. No package installs."
 metadata:
-  201miles-source: open201miles/skills@bbb3b464:skills/dev/repo-publish-check
-  201miles-version: 1.7.1
-  201miles-category: dev
-  201miles-anthropic-compatible: 'true'
-  201miles-bach-compatible: 'false'
-  201miles-standalone: 'true'
-  201miles-dependencies: '{"tools": ["git", "gh"], "services": [], "protocols": [], "python": []}'
+  mile201-source: "open201miles/skills@bbb3b464:skills/dev/repo-publish-check"
+  mile201-version: "1.7.1"
+  mile201-category: "dev"
+  mile201-anthropic-compatible: "true"
+  mile201-bach-compatible: "false"
+  mile201-standalone: "true"
+  mile201-dependencies: "git, gh"
 ---
 
 # Repo Publish Check
@@ -72,7 +72,7 @@ as license attribution, a privacy notice, or a more accurate description.
      * Embed centered at the top of `README.md`.
    - **LLM installation aid & copy prompt (public gate standard):**
      * Check that `llms.txt` (and/or `SKILL.md`/`AGENTS.md`) contains a machine-readable installation aid (prerequisites, install command, verification command, minimal example).
-     * Check that `README.md` has a section `Mit deinem LLM installieren / Install with your LLM` with a copyable, safe installation prompt in a fenced code block (` ```text `) (no unvetted `curl|sh` pipes, isolated environment, reference to `llms.txt` and `SKILL.md`).
+     * Check that `README.md` has a section `Mit deinem LLM installieren / Install with your LLM` with a copyable, safe installation prompt in a fenced code block (` ```text `) (no unvetted remote install scripts, isolated environment, reference to `llms.txt` and `SKILL.md`).
 8. **Conclude and visual inspection:**
    - Actively open banner, logo, and web views (such as repo landing page or org
      profile) for the user's visual check (`Invoke-Item` / `Start-Process msedge`).

@@ -56,7 +56,7 @@
     {
       "name": "201miles-dev-quality",
       "kind": "skills",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "skills_commit": "bbb3b464",
       "description": "Skills for systematic bug work, section-by-section merges, safe renames and pre-publication checks.",
       "examples": [
@@ -86,8 +86,10 @@
           "src": "skills/dev/repo-publish-check",
           "replace": {
             "(`assets/banner*` or root `banner.*`)": "(in the `assets` folder or the repository root)",
-            "place it under `assets/banner.png` (or `banner.svg`) and": "place it in the `assets` folder and"
-          }
+            "place it under `assets/banner.png` (or `banner.svg`) and": "place it in the `assets` folder and",
+            "(no unvetted `curl|sh` pipes, isolated environment": "(no unvetted remote install scripts, isolated environment"
+          },
+          "exclude": ["CHANGELOG.md"]
         },
         {
           "src": "skills/dev/migrate-rename",
@@ -113,7 +115,7 @@
     {
       "name": "201miles-mermaid-lint",
       "kind": "skills",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "skills_commit": "1a4e610a",
       "description": "Checks Mermaid blocks in Markdown with the real Mermaid parser and confirms on the GitHub page that they render.",
       "examples": [
@@ -145,7 +147,7 @@
     {
       "name": "201miles-decision-kit",
       "kind": "skills",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "skills_commit": "1a4e610a",
       "description": "Skills to prepare, compare, sequence and sign off decisions: options with a clear recommendation, dependency maps and one-piece drafts.",
       "examples": [

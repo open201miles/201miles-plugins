@@ -69,7 +69,7 @@ def test_generated_skill_plugins_integrity() -> None:
 
         source_meta = _load_json(plugin_dir / "SOURCE.json")
         assert source_meta["skills_repo"] == catalog["skills_repo"]
-        assert source_meta["skills"] == entry["skills"]
+        assert source_meta["skills"] == [{k: v for k, v in s.items() if k != "replace"} for s in entry["skills"]]
 
         for skill in entry["skills"]:
             skill_name = skill.get("name") or Path(skill["src"]).name
@@ -79,6 +79,8 @@ def test_generated_skill_plugins_integrity() -> None:
             assert meta["name"] == skill_name
             assert 1 <= len(str(meta["description"])) <= 1024
             assert meta["license"] == "MIT"
+            header = skill_md.read_text(encoding="utf-8").split("---\n")[1].splitlines()
+            assert all(re.fullmatch(r'metadata:|( {2})?[a-z][a-z0-9-]*: "[^"\\\\]*"', line) for line in header), header
 
 
 def test_claude_directory_plugins_file_types() -> None:
@@ -90,6 +92,17 @@ def test_claude_directory_plugins_file_types() -> None:
         if compat_dir.startswith("not submitted"):
             continue
         build.check_directory_types(ROOT / "plugins" / entry["name"])
+
+
+def test_frontmatter_the_directory_refuses_stops_the_build(tmp_path: Path) -> None:
+    assert build.plain_frontmatter({"name": "a", "metadata": {"mile201-x": 'say "b": c'}}) == (
+        '---\nname: "a"\nmetadata:\n  mile201-x: "say \'b\': c"\n---\n\n')
+    for front in ({"201miles-x": "a"}, {"metadata": {"201miles-x": "a"}}, {"name": "a\nb"}):
+        with pytest.raises(ValueError, match="directory refuses"):
+            build.plain_frontmatter(front)
+    (tmp_path / "a.md").write_text("never run `curl|sh` pipes", encoding="utf-8")
+    with pytest.raises(SystemExit, match="download-and-run"):
+        build.check_directory_types(tmp_path)
 
 
 def test_build_helpers_split_frontmatter_and_directory_types(tmp_path: Path) -> None:

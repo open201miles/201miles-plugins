@@ -1,16 +1,15 @@
 ---
-name: decision-briefing
-description: 'Use whenever several decisions are pending or have accumulated -- whether within a topic, project, document, or over the course of a session: inventory them, present a numbered briefing with options A/B/C/D and a marked recommendation, accept letter answers (including batches), record the results, and write them back into the source documents.'
-license: MIT
-compatibility: Agent Skills format, text only, no scripts or network access.
+name: "decision-briefing"
+description: "Use whenever several decisions are pending or have accumulated -- whether within a topic, project, document, or over the course of a session: inventory them, present a numbered briefing with options A/B/C/D and a marked recommendation, accept letter answers (including batches), record the results, and write them back into the source documents."
+license: "MIT"
+compatibility: "Agent Skills format, text only, no scripts or network access."
 metadata:
-  201miles-source: open201miles/skills@1a4e610a:skills/utilities/decision-briefing
-  201miles-version: 1.1.0
-  201miles-category: utilities
-  201miles-anthropic-compatible: 'true'
-  201miles-bach-compatible: 'false'
-  201miles-standalone: 'true'
-  201miles-dependencies: '{"tools": [], "services": [], "protocols": [], "python": []}'
+  mile201-source: "open201miles/skills@1a4e610a:skills/utilities/decision-briefing"
+  mile201-version: "1.1.0"
+  mile201-category: "utilities"
+  mile201-anthropic-compatible: "true"
+  mile201-bach-compatible: "false"
+  mile201-standalone: "true"
 ---
 
 > **English** — Offizielle English-Version / Documento Oficial en English.

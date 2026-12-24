@@ -1,7 +1,7 @@
 {
   "name": "201miles-dev-quality",
   "description": "Skills for systematic bug work, section-by-section merges, safe renames and pre-publication checks.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "author": {
     "name": "open201miles"
   },

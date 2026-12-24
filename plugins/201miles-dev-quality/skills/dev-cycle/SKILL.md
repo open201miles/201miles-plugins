@@ -1,16 +1,15 @@
 ---
-name: dev-cycle
-description: Use when implementing software features through an iterative, structured 8-phase development cycle (e.g. 'develop feature systematically', 'start development cycle', '8-phase engineering', /dev-cycle). Guides engineering teams through requirements, current state, functional specs, frontend, backend, and testing. Do NOT use for small isolated bug fixes (use bugfix-protocol).
-license: MIT
-compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
+name: "dev-cycle"
+description: "Use when implementing software features through an iterative, structured 8-phase development cycle (e.g. 'develop feature systematically', 'start development cycle', '8-phase engineering', /dev-cycle). Guides engineering teams through requirements, current state, functional specs, frontend, backend, and testing. Do NOT use for small isolated bug fixes (use bugfix-protocol)."
+license: "MIT"
+compatibility: "Agent Skills format, usable by any Agent Skills client. No package installs."
 metadata:
-  201miles-source: open201miles/skills@bbb3b464:skills/dev/dev-cycle
-  201miles-version: 1.3.0
-  201miles-category: dev
-  201miles-anthropic-compatible: 'true'
-  201miles-bach-compatible: 'false'
-  201miles-standalone: 'true'
-  201miles-dependencies: '{"tools": [], "services": [], "protocols": [], "python": []}'
+  mile201-source: "open201miles/skills@bbb3b464:skills/dev/dev-cycle"
+  mile201-version: "1.3.0"
+  mile201-category: "dev"
+  mile201-anthropic-compatible: "true"
+  mile201-bach-compatible: "false"
+  mile201-standalone: "true"
 ---
 
 > **English** — Official English version of `dev-cycle`.

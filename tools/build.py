@@ -60,6 +60,22 @@ def split_frontmatter(text: str) -> tuple[dict, str]:
     return yaml.safe_load(match.group(1)) or {}, match.group(2)
 
 
+def plain_frontmatter(front: dict) -> str:
+    """One `key: "value"` per line. The Claude directory refuses keys that do not start with a letter and values that
+    can be read two ways, so every value is quoted and must not need an escape."""
+    lines = []
+    for key, value in front.items():
+        nested = isinstance(value, dict)
+        if nested:
+            lines.append(f"{key}:")
+        for k, v in (value if nested else {key: value}).items():
+            text = str(v).replace('"', "'")
+            if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", k) or "\\" in text or "\n" in text:
+                raise ValueError(f"frontmatter the directory refuses: {k}: {text[:80]}")
+            lines.append(f'{"  " if nested else ""}{k}: "{text}"')
+    return "---\n" + "\n".join(lines) + "\n---\n\n"
+
+
 def convert_skill(src: Path, dst: Path, name: str, compat_note: str, source_ref: str,
                   exclude: tuple[str, ...] = (), replace: dict[str, str] | None = None) -> None:
     main = src / "SKILL.en.md" if (src / "SKILL.en.md").exists() else src / "SKILL.md"
@@ -67,12 +83,13 @@ def convert_skill(src: Path, dst: Path, name: str, compat_note: str, source_ref:
     description = " ".join(str(meta.get("description", "")).split())
     if not description or len(description) > 1024:
         raise ValueError(f"{src}: description missing or longer than 1024 characters ({len(description)})")
-    metadata = {"201miles-source": source_ref, "201miles-version": str(meta.get("version", ""))}
+    metadata = {"mile201-source": source_ref, "mile201-version": str(meta.get("version", ""))}
     for key in ("category", "anthropic_compatible", "bach_compatible", "standalone"):
         if key in meta:
-            metadata[f"201miles-{key.replace('_', '-')}"] = str(meta[key]).lower()
-    if meta.get("dependencies"):
-        metadata["201miles-dependencies"] = json.dumps(meta["dependencies"], ensure_ascii=False)
+            metadata[f"mile201-{key.replace('_', '-')}"] = str(meta[key]).lower()
+    needs = [str(item) for items in (meta.get("dependencies") or {}).values() for item in items or []]
+    if needs:
+        metadata["mile201-dependencies"] = ", ".join(needs)
     front = {"name": name, "description": description, "license": "MIT",
              "compatibility": compat_note[:500], "metadata": metadata}
     body = "\n".join(line for line in body.split("\n") if not BANNER_LINE.match(line)).lstrip("\n")
@@ -96,8 +113,7 @@ def convert_skill(src: Path, dst: Path, name: str, compat_note: str, source_ref:
             kept = [line for line in lines if not BANNER_LINE.match(line)]
             if len(kept) != len(lines):
                 write(target, "\n".join(kept))
-    write(dst / "SKILL.md", "---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True, width=1000)
-          + "---\n\n" + body)
+    write(dst / "SKILL.md", plain_frontmatter(front) + body)
 
 
 def compat_section(entry: dict) -> str:
@@ -182,8 +198,10 @@ command it describes; nothing is sent anywhere by the plugin itself. Privacy and
 MIT
 """)
     shutil.copy2(ROOT / "LICENSE", out / "LICENSE")
+    # without 'replace': it would carry the wording into the plugin that it takes out of the skill
+    origin = [{k: v for k, v in skill.items() if k != "replace"} for skill in entry["skills"]]
     write(out / "SOURCE.json", json.dumps({"skills_repo": "open201miles/skills", "commit": commit,
-                                           "skills": entry["skills"]}, indent=2) + "\n")
+                                           "skills": origin}, indent=2) + "\n")
     if not str(entry.get("compatibility", {}).get("claude_directory", "")).startswith("not submitted"):
         check_directory_types(out)
 
@@ -195,8 +213,17 @@ IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".svg"}
 IMAGE_NAME = re.compile(r"\.(png|jpe?g|gif|webp|ico|svg)\b|\bbanner\.\*", re.I)
 
 
+TEXT_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml"}
+FETCH_AND_RUN = re.compile(r"\b(curl|wget|iwr|irm)\b[^\n]{0,80}\|\s*(ba|z)?(sh|iex)\b", re.I)
+
+
 def check_directory_types(out: Path) -> None:
     """Fail the build when a plugin meant for the Claude directory contains a file the directory refuses."""
+    fetching = [p.relative_to(out).as_posix() for p in sorted(out.rglob("*"))
+                if p.suffix.lower() in TEXT_SUFFIXES and FETCH_AND_RUN.search(p.read_text(encoding="utf-8"))]
+    if fetching:  # finding RUNTIME_FETCH_EXEC of 24.12.2026, it also matches texts that warn against such a command
+        raise SystemExit(f"{out.name}: names a download-and-run command in {', '.join(fetching)}. Reword it in "
+                         "catalog.json (skill 'replace') or exclude the file.")
     images = [p for p in out.rglob("*") if p.suffix.lower() in IMAGE_SUFFIXES]
     named = [p.relative_to(out).as_posix() for p in sorted(out.rglob("*.md"))
              if IMAGE_NAME.search(p.read_text(encoding="utf-8"))]

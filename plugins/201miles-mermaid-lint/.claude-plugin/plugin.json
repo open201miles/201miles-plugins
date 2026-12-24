@@ -1,7 +1,7 @@
 {
   "name": "201miles-mermaid-lint",
   "description": "Checks Mermaid blocks in Markdown with the real Mermaid parser and confirms on the GitHub page that they render.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "open201miles"
   },

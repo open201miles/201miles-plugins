@@ -10,6 +10,7 @@ All notable changes to this repository will be documented in this file.
 - Support and privacy links point to `open201miles.github.io`.
 
 ### Fixed
+- `201miles-dev-quality` 0.4.1, `201miles-decision-kit` 0.3.1, `201miles-mermaid-lint` 0.2.1: the metadata keys of the skills start with `mile201-`. Keys that start with a digit made the Claude directory refuse the plugin ("Plugin couldn't be read completely"). The build now writes plain `key: "value"` lines and stops on such a key and on a text that names a download-and-run command.
 - Claude plugin directory refusal of 2026-12-05 (commit 2662c97, `Directory policy failed`): the icon of `ellmos-decision-kit` and `ellmos-dev-quality` now lives at `.claude-plugin/icon.png` and `plugin.json` points there (`tools/build.py directory_fields()`); the old `assets/` folder in the plugin is removed by the build.
 - `ellmos-dev-quality` 0.3.2: `repo-publish-check` 1.7.1 no longer generates a missing banner with an AI model (it only reports it as a finding), which the directory policy rejected as a skill that generates media.
 - `ellmos-decision-kit` 0.2.1: only the icon path changes. The plugin stays pinned to skills commit `1a4e610a` (catalog key `skills_commit`), because the newer decision-draw/decision-briefing ship scripts, templates and a Tk viewer that the directory refuses.
