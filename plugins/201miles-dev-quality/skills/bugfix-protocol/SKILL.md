@@ -1,16 +1,15 @@
 ---
-name: bugfix-protocol
-description: 'Use for ANY bug report or debugging request, before changing code, even if the cause seems obvious: wrong output or totals (''customers pay too much'', ''X returns -1 instead of 0''), errors, crashes, exceptions, failing tests, regressions, ''debug this'', ''find and fix the bug'', ''why does ... happen'', /bugfix. Works through six phases instead of patching the first suspicious line: quick checks, diagnosis, a minimal test that reproduces the bug, a fix at the root cause rather than the symptom, verification, and a short bug report (root cause, fix, verification) the user can check. Especially valuable when the symptom shows up far from the cause, for regressions and intermittent failures. Do NOT use for a systematic sweep of a whole codebase for unknown bugs (bugsweep).'
-license: MIT
-compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
+name: "bugfix-protocol"
+description: "Use for ANY bug report or debugging request, before changing code, even if the cause seems obvious: wrong output or totals ('customers pay too much', 'X returns -1 instead of 0'), errors, crashes, exceptions, failing tests, regressions, 'debug this', 'find and fix the bug', 'why does ... happen', /bugfix. Works through six phases instead of patching the first suspicious line: quick checks, diagnosis, a minimal test that reproduces the bug, a fix at the root cause rather than the symptom, verification, and a short bug report (root cause, fix, verification) the user can check. Especially valuable when the symptom shows up far from the cause, for regressions and intermittent failures. Do NOT use for a systematic sweep of a whole codebase for unknown bugs (bugsweep)."
+license: "MIT"
+compatibility: "Agent Skills format, usable by any Agent Skills client. No package installs."
 metadata:
-  201miles-source: open201miles/skills@bbb3b464:skills/dev/bugfix-protocol
-  201miles-version: 1.1.1
-  201miles-category: dev
-  201miles-anthropic-compatible: 'true'
-  201miles-bach-compatible: 'false'
-  201miles-standalone: 'true'
-  201miles-dependencies: '{"tools": [], "services": [], "protocols": [], "python": []}'
+  mile201-source: "open201miles/skills@bbb3b464:skills/dev/bugfix-protocol"
+  mile201-version: "1.1.1"
+  mile201-category: "dev"
+  mile201-anthropic-compatible: "true"
+  mile201-bach-compatible: "false"
+  mile201-standalone: "true"
 ---
 
 > **English** — Official English version of `bugfix-protocol`.

@@ -1,16 +1,16 @@
 ---
-name: decision-path
-description: 'Builds a structured ASCII dependency graph (max 100 columns) for terminal output from a set of pending and settled decisions. Evaluates nodes across five fixed dimensions: sensible, recommended, user-typical (direction and decision-avatar confidence coded separately), coherent, and contradictory; edges carry relationship type and verification status. Relentlessly exposes blockers, unlocked paths, execution orders, and conflicting recommendations. Use for "which decisions depend on each other", "decision dependency graph", "visualize decision path", "check contradictions between decisions", "sequence of decisions", /decision-path. Do NOT use to first inventory decisions -- that''s decision-briefing; do NOT use to bundle the recommended overall concept for sign-off -- that''s decision-draw; do NOT use for compact five-part blocks with options and pro/contra -- that''s decision-shot; do NOT use to work out a single complex choice with frameworks -- that''s decide.'
-license: MIT
-compatibility: Agent Skills format, text only, no scripts or network access.
+name: "decision-path"
+description: "Builds a structured ASCII dependency graph (max 100 columns) for terminal output from a set of pending and settled decisions. Evaluates nodes across five fixed dimensions: sensible, recommended, user-typical (direction and decision-avatar confidence coded separately), coherent, and contradictory; edges carry relationship type and verification status. Relentlessly exposes blockers, unlocked paths, execution orders, and conflicting recommendations. Use for 'which decisions depend on each other', 'decision dependency graph', 'visualize decision path', 'check contradictions between decisions', 'sequence of decisions', /decision-path. Do NOT use to first inventory decisions -- that's decision-briefing; do NOT use to bundle the recommended overall concept for sign-off -- that's decision-draw; do NOT use for compact five-part blocks with options and pro/contra -- that's decision-shot; do NOT use to work out a single complex choice with frameworks -- that's decide."
+license: "MIT"
+compatibility: "Agent Skills format, text only, no scripts or network access."
 metadata:
-  201miles-source: open201miles/skills@1a4e610a:skills/utilities/decision-path
-  201miles-version: 1.0.0
-  201miles-category: utilities
-  201miles-anthropic-compatible: 'true'
-  201miles-bach-compatible: 'false'
-  201miles-standalone: 'true'
-  201miles-dependencies: '{"tools": [], "services": [], "modules": ["decide", "decision-briefing", "decision-draw", "decision-shot", "decision-avatar"]}'
+  mile201-source: "open201miles/skills@1a4e610a:skills/utilities/decision-path"
+  mile201-version: "1.0.0"
+  mile201-category: "utilities"
+  mile201-anthropic-compatible: "true"
+  mile201-bach-compatible: "false"
+  mile201-standalone: "true"
+  mile201-dependencies: "decide, decision-briefing, decision-draw, decision-shot, decision-avatar"
 ---
 
 # decision-path — ASCII Dependency Graph of Pending Decisions

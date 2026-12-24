@@ -1,16 +1,15 @@
 ---
-name: decide
-description: 'Use when the user must choose between two or more options and the choice involves trade-offs, constraints or several criteria (cost, risk, compliance, effort, team capacity, lock-in, timing), even if one option looks obvious at first: ''X or Y?'', ''should we use A or B'', ''which is better for ...'', ''help me decide'', ''weigh the pros and cons'', ''what do you recommend'', ''Decide.'', /decide. Covers technical choices (databases, frameworks, libraries, architectures, hosting, vendors, tools) as well as plans, purchases and priorities. Works the decision out with explicit weighted criteria and a fitting framework (pro/con matrix, weighted scoring, decision tree, scenario analysis, Eisenhower matrix) and ends with one justified recommendation. Do NOT use to collect and poll many pending decisions (decision-briefing) or to compress an analysis that already exists (decision-shot).'
-license: MIT
-compatibility: Agent Skills format, text only, no scripts or network access.
+name: "decide"
+description: "Use when the user must choose between two or more options and the choice involves trade-offs, constraints or several criteria (cost, risk, compliance, effort, team capacity, lock-in, timing), even if one option looks obvious at first: 'X or Y?', 'should we use A or B', 'which is better for ...', 'help me decide', 'weigh the pros and cons', 'what do you recommend', 'Decide.', /decide. Covers technical choices (databases, frameworks, libraries, architectures, hosting, vendors, tools) as well as plans, purchases and priorities. Works the decision out with explicit weighted criteria and a fitting framework (pro/con matrix, weighted scoring, decision tree, scenario analysis, Eisenhower matrix) and ends with one justified recommendation. Do NOT use to collect and poll many pending decisions (decision-briefing) or to compress an analysis that already exists (decision-shot)."
+license: "MIT"
+compatibility: "Agent Skills format, text only, no scripts or network access."
 metadata:
-  201miles-source: open201miles/skills@1a4e610a:skills/utilities/decide
-  201miles-version: 1.1.0
-  201miles-category: utilities
-  201miles-anthropic-compatible: 'true'
-  201miles-bach-compatible: 'false'
-  201miles-standalone: 'true'
-  201miles-dependencies: '{"tools": [], "services": [], "protocols": [], "python": []}'
+  mile201-source: "open201miles/skills@1a4e610a:skills/utilities/decide"
+  mile201-version: "1.1.0"
+  mile201-category: "utilities"
+  mile201-anthropic-compatible: "true"
+  mile201-bach-compatible: "false"
+  mile201-standalone: "true"
 ---
 
 > **English** — Offizielle English-Version / Documento Oficial en English.

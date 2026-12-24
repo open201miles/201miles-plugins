@@ -1,14 +1,14 @@
 ---
-name: zipper-merge
-description: Use when reconciling two diverging branches, document versions, or AST trees without losing changes (e.g. 'zipper merge branches', 'reconcile diverging documents', 'interleave changes safely', /reissverschluss-merge). Interleaves non-conflicting sections systematically and highlights structural collisions cleanly. Do NOT use for trivial non-conflicting git merges.
-license: MIT
-compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
+name: "zipper-merge"
+description: "Use when reconciling two diverging branches, document versions, or AST trees without losing changes (e.g. 'zipper merge branches', 'reconcile diverging documents', 'interleave changes safely', /reissverschluss-merge). Interleaves non-conflicting sections systematically and highlights structural collisions cleanly. Do NOT use for trivial non-conflicting git merges."
+license: "MIT"
+compatibility: "Agent Skills format, usable by any Agent Skills client. No package installs."
 metadata:
-  201miles-source: open201miles/skills@bbb3b464:skills/dev/reissverschluss-merge
-  201miles-version: 1.0.0
-  201miles-anthropic-compatible: 'true'
-  201miles-bach-compatible: 'true'
-  201miles-standalone: 'true'
+  mile201-source: "open201miles/skills@bbb3b464:skills/dev/reissverschluss-merge"
+  mile201-version: "1.0.0"
+  mile201-anthropic-compatible: "true"
+  mile201-bach-compatible: "true"
+  mile201-standalone: "true"
 ---
 
 # Zipper Merge Procedure

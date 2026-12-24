@@ -1,16 +1,16 @@
 ---
-name: decision-draw
-description: Condenses bundled pending decisions into ONE cohesive, prose-based overall concept assuming all recommended choices are adopted. Shows how subsystems interlock after implementation instead of forcing the user through dozens of isolated individual questions. The user accepts the picture as a whole or provides natural-language corrections, which are automatically translated back into individual decisions and written to the register via decision-briefing Phase 4. Use for "what does the whole thing look like if we agree to everything", "draw the big picture", "overall decision concept", "decision draw", /decision-draw, "how do the systems work together". Do NOT use when alternatives per item must be debated -- that's decision-briefing; do NOT use for dependency graphs -- that's decision-path; do NOT use for discrete blocks with options and pro/con breakdown (even for tightly grouped decisions) -- that's decision-shot; do NOT use to work out a single choice -- that's decide.
-license: MIT
-compatibility: Agent Skills format, text only, no scripts or network access.
+name: "decision-draw"
+description: "Condenses bundled pending decisions into ONE cohesive, prose-based overall concept assuming all recommended choices are adopted. Shows how subsystems interlock after implementation instead of forcing the user through dozens of isolated individual questions. The user accepts the picture as a whole or provides natural-language corrections, which are automatically translated back into individual decisions and written to the register via decision-briefing Phase 4. Use for 'what does the whole thing look like if we agree to everything', 'draw the big picture', 'overall decision concept', 'decision draw', /decision-draw, 'how do the systems work together'. Do NOT use when alternatives per item must be debated -- that's decision-briefing; do NOT use for dependency graphs -- that's decision-path; do NOT use for discrete blocks with options and pro/con breakdown (even for tightly grouped decisions) -- that's decision-shot; do NOT use to work out a single choice -- that's decide."
+license: "MIT"
+compatibility: "Agent Skills format, text only, no scripts or network access."
 metadata:
-  201miles-source: open201miles/skills@1a4e610a:skills/utilities/decision-draw
-  201miles-version: 1.0.1
-  201miles-category: utilities
-  201miles-anthropic-compatible: 'true'
-  201miles-bach-compatible: 'false'
-  201miles-standalone: 'true'
-  201miles-dependencies: '{"tools": [], "services": [], "modules": ["decide", "decision-briefing", "decision-path", "decision-shot", "decision-avatar"]}'
+  mile201-source: "open201miles/skills@1a4e610a:skills/utilities/decision-draw"
+  mile201-version: "1.0.1"
+  mile201-category: "utilities"
+  mile201-anthropic-compatible: "true"
+  mile201-bach-compatible: "false"
+  mile201-standalone: "true"
+  mile201-dependencies: "decide, decision-briefing, decision-path, decision-shot, decision-avatar"
 ---
 
 # decision-draw — Big Picture and Overall Sign-Off for Bundled Decisions

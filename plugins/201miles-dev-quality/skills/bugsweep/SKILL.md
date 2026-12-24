@@ -1,16 +1,16 @@
 ---
-name: bugsweep
-description: Systematic bug sweep with a codebase-scaled target value, doubling escalation, area tracking, and final verification. Use on /bugsweep or whenever the user requests a systematic bug pass.
-license: MIT
-compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
+name: "bugsweep"
+description: "Systematic bug sweep with a codebase-scaled target value, doubling escalation, area tracking, and final verification. Use on /bugsweep or whenever the user requests a systematic bug pass."
+license: "MIT"
+compatibility: "Agent Skills format, usable by any Agent Skills client. No package installs."
 metadata:
-  201miles-source: open201miles/skills@bbb3b464:skills/dev/bugsweep
-  201miles-version: 1.1.1
-  201miles-category: dev
-  201miles-anthropic-compatible: 'true'
-  201miles-bach-compatible: 'true'
-  201miles-standalone: 'true'
-  201miles-dependencies: '{"tools": [], "services": [], "protocols": ["bugfix-protocol"], "python": []}'
+  mile201-source: "open201miles/skills@bbb3b464:skills/dev/bugsweep"
+  mile201-version: "1.1.1"
+  mile201-category: "dev"
+  mile201-anthropic-compatible: "true"
+  mile201-bach-compatible: "true"
+  mile201-standalone: "true"
+  mile201-dependencies: "bugfix-protocol"
 ---
 
 > **English** — Official English version of `bugsweep`.

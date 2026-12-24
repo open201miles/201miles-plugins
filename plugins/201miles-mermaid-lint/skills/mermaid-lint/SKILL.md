@@ -1,16 +1,16 @@
 ---
-name: mermaid-lint
-description: Finds and fixes Mermaid diagrams that GitHub refuses to render ("Unable to render rich display"). Checks every ```mermaid block with the real Mermaid parser without a browser, then proves the result against the live GitHub page.
-license: MIT
-compatibility: Agent Skills format, usable by any Agent Skills client. Needs node and git and installs its npm dependencies (mermaid, jsdom, playwright-core) when run, so it is offered in this marketplace only and not in the Claude directory.
+name: "mermaid-lint"
+description: "Finds and fixes Mermaid diagrams that GitHub refuses to render ('Unable to render rich display'). Checks every ```mermaid block with the real Mermaid parser without a browser, then proves the result against the live GitHub page."
+license: "MIT"
+compatibility: "Agent Skills format, usable by any Agent Skills client. Needs node and git and installs its npm dependencies (mermaid, jsdom, playwright-core) when run, so it is offered in this marketplace only and not in the Claude directory."
 metadata:
-  201miles-source: open201miles/skills@1a4e610a:skills/dev/mermaid-lint
-  201miles-version: 1.0.0
-  201miles-category: dev
-  201miles-anthropic-compatible: 'true'
-  201miles-bach-compatible: 'true'
-  201miles-standalone: 'true'
-  201miles-dependencies: '{"tools": ["node", "git"], "services": ["GitHub"], "protocols": [], "python": [], "npm": ["mermaid", "jsdom", "playwright-core"]}'
+  mile201-source: "open201miles/skills@1a4e610a:skills/dev/mermaid-lint"
+  mile201-version: "1.0.0"
+  mile201-category: "dev"
+  mile201-anthropic-compatible: "true"
+  mile201-bach-compatible: "true"
+  mile201-standalone: "true"
+  mile201-dependencies: "node, git, GitHub, mermaid, jsdom, playwright-core"
 ---
 
 # mermaid-lint
