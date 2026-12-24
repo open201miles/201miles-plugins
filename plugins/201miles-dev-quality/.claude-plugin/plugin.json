@@ -1,0 +1,22 @@
+{
+  "name": "201miles-dev-quality",
+  "description": "Skills for systematic bug work, section-by-section merges, safe renames and pre-publication checks.",
+  "version": "0.4.0",
+  "author": {
+    "name": "open201miles"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/open201miles/201miles-plugins",
+  "repository": "https://github.com/open201miles/201miles-plugins",
+  "keywords": [
+    "debugging",
+    "merge",
+    "publishing",
+    "refactoring",
+    "quality"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/open201miles/201miles-plugins/tree/main/plugins/201miles-dev-quality",
+  "supportUrl": "https://open201miles.github.io/plugins.html#support",
+  "privacyPolicyUrl": "https://open201miles.github.io/plugins.html#privacy"
+}

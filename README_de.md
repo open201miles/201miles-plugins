@@ -11,7 +11,7 @@
 [![Claude Code Marktplatz](https://img.shields.io/badge/Claude%20Code-Marketplace-blueviolet)](#ellmos-plugins)
 [![LLM Bereit](https://img.shields.io/badge/LLM-SKILL.md%20%7C%20llms.txt-informational)](llms.txt)
 
-Der **ellmos** Claude-Code-Plugin-Marktplatz: Plugins aus dem ellmos-Ökosystem für gemischte Agenten-Teams,
+Der **201miles** Claude-Code-Plugin-Marktplatz: Plugins von open201miles für gemischte Agenten-Teams,
 Workflow-Gates und wiederverwendbare Skills.
 
 ```
@@ -19,13 +19,16 @@ Workflow-Gates und wiederverwendbare Skills.
 /plugin install <plugin>@ellmos
 ```
 
+Der Marktplatz selbst heißt weiter `ellmos`. `ellmos-dev-quality`, `ellmos-decision-kit` und `ellmos-mermaid-lint` heißen jetzt `201miles-…`:
+Marktplatz aktualisieren und das Plugin einmal unter dem neuen Namen installieren.
+
 | Plugin | Aufgabe | Speicherort |
 |---|---|---|
 | `ellmos-lock-master` | Dateibasierte Sperren für gemischte Agenten-Teams; Hooks blockieren Edits und Pushes bei fremdem Lock | [open201miles/lock-master](https://github.com/open201miles/lock-master) |
 | `workflowhooker` | Abschluss-Gate mit einer Nachbesserungsrunde, Drift- und Scope-Warnungen | [open201miles/workflowhooker](https://github.com/open201miles/workflowhooker) |
-| `ellmos-dev-quality` | Bug-Sweeps, Bugfix-Protokoll, Reißverschluss-Merges, Vorveröffentlichungs-Checks, Umbenennungen, Dev-Cycle | `plugins/ellmos-dev-quality` (generiert) |
-| `ellmos-mermaid-lint` | Prüft Mermaid-Blöcke mit dem echten Parser und bestätigt das GitHub-Rendering (installiert npm-Pakete, daher nur Marktplatz) | `plugins/ellmos-mermaid-lint` (generiert) |
-| `ellmos-decision-kit` | Entscheiden, Entscheidungs-Briefings, Decision Shots, Abhängigkeitspfade, Entwurfs-Skizzen | `plugins/ellmos-decision-kit` (generiert) |
+| `201miles-dev-quality` | Bug-Sweeps, Bugfix-Protokoll, Reißverschluss-Merges, Vorveröffentlichungs-Checks, Umbenennungen, Dev-Cycle | `plugins/201miles-dev-quality` (generiert) |
+| `201miles-mermaid-lint` | Prüft Mermaid-Blöcke mit dem echten Parser und bestätigt das GitHub-Rendering (installiert npm-Pakete, daher nur Marktplatz) | `plugins/201miles-mermaid-lint` (generiert) |
+| `201miles-decision-kit` | Entscheiden, Entscheidungs-Briefings, Decision Shots, Abhängigkeitspfade, Entwurfs-Skizzen | `plugins/201miles-decision-kit` (generiert) |
 
 ### Mit deinem LLM installieren
 
@@ -49,7 +52,7 @@ Lies https://raw.githubusercontent.com/open201miles/201miles-plugins/main/llms.t
   in `catalog.json` kann Ordner mit `"exclude": ["scripts"]` ausschließen.
 - Eval-Suites liegen unter `evals/<plugin>/` und nicht im Plugin, da ihre Scaffold-Skripte Shell-Dateien sind. Zur
   Ausführung kopieren, ausführen und anschließend wieder entfernen (`plugins/*/evals/` wird von Git ignoriert):
-  `cp -r evals/ellmos-dev-quality plugins/ellmos-dev-quality/evals && claude plugin eval plugins/ellmos-dev-quality --scaffold; rm -r plugins/ellmos-dev-quality/evals`.
+  `cp -r evals/201miles-dev-quality plugins/201miles-dev-quality/evals && claude plugin eval plugins/201miles-dev-quality --scaffold; rm -r plugins/201miles-dev-quality/evals`.
 - Lokale Verifikation: `ruff check .`, `pytest -ra -v` und `claude plugin validate .`.
 
 ## Pin-Governance (Sicherheits-Plugins)

@@ -4,6 +4,11 @@ All notable changes to this repository will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- `ellmos-dev-quality`, `ellmos-decision-kit` and `ellmos-mermaid-lint` are now `201miles-dev-quality` 0.4.0, `201miles-decision-kit` 0.3.0 and `201miles-mermaid-lint` 0.2.0. The `renames` map of the marketplace moves the setting of an existing installation to the new name; after `/plugin marketplace update ellmos`, install the plugin once under the new name (measured with the CLI). Apart from the wording below, the skills are unchanged. The marketplace is still called `ellmos`, because its name is part of every installed plugin ID.
+- `201miles-dev-quality`: `repo-publish-check` no longer names banner files. The Claude directory refused 0.3.2, since the icon counts as an image that cannot be checked once a skill names image files. The new catalog key `replace` rewords a skill for its plugin, and `tools/build.py` stops when a plugin for the directory has an image and still names image files.
+- Support and privacy links point to `open201miles.github.io`.
+
 ### Fixed
 - Claude plugin directory refusal of 2026-12-05 (commit 2662c97, `Directory policy failed`): the icon of `ellmos-decision-kit` and `ellmos-dev-quality` now lives at `.claude-plugin/icon.png` and `plugin.json` points there (`tools/build.py directory_fields()`); the old `assets/` folder in the plugin is removed by the build.
 - `ellmos-dev-quality` 0.3.2: `repo-publish-check` 1.7.1 no longer generates a missing banner with an AI model (it only reports it as a finding), which the directory policy rejected as a skill that generates media.

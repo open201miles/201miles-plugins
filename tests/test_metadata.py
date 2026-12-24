@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -55,7 +56,10 @@ def test_ci_workflow_matrix_and_permissions() -> None:
     test_job = ci["jobs"]["test"]
     assert test_job["timeout-minutes"] <= 15
     matrix = test_job["strategy"]["matrix"]
-    assert set(matrix["os"]) == {"ubuntu-latest", "windows-latest", "macos-latest"}
+    # Pull requests get macOS from our own Mac (commit status schleuse/mac); main runs all three on GitHub.
+    on_pull_request, elsewhere = re.findall(r"'(\[.*?\])'", matrix["os"])
+    assert set(json.loads(on_pull_request)) == {"ubuntu-latest", "windows-latest"}
+    assert set(json.loads(elsewhere)) == {"ubuntu-latest", "windows-latest", "macos-latest"}
     assert set(matrix["python-version"]) == {"3.10", "3.11", "3.12", "3.13"}
 
     step_runs = "\n".join(str(step.get("run", "")) for step in test_job["steps"])
@@ -88,7 +92,7 @@ def test_gitignore_hardening_and_evals_exception() -> None:
         ".claude/",
         ".codex/",
         ".gemini/",
-        "!plugins/ellmos-decision-kit/evals/",
+        "!plugins/201miles-decision-kit/evals/",
     ):
         assert pattern in gi
 
@@ -127,9 +131,9 @@ def test_readme_bilingual_parity_and_banner_preserved() -> None:
         for plugin in (
             "ellmos-lock-master",
             "workflowhooker",
-            "ellmos-dev-quality",
-            "ellmos-mermaid-lint",
-            "ellmos-decision-kit",
+            "201miles-dev-quality",
+            "201miles-mermaid-lint",
+            "201miles-decision-kit",
         ):
             assert plugin in content
         assert "SKILL.md" in content

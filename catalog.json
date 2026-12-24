@@ -1,9 +1,14 @@
 {
   "marketplace": {
     "name": "ellmos",
-    "description": "Plugins from the ellmos ecosystem: coordination for mixed agent teams, workflow gates and reusable skills.",
+    "description": "Plugins from open201miles: coordination for mixed agent teams, workflow gates and reusable skills.",
     "owner": {
-      "name": "ellmos-ai"
+      "name": "open201miles"
+    },
+    "renames": {
+      "ellmos-dev-quality": "201miles-dev-quality",
+      "ellmos-decision-kit": "201miles-decision-kit",
+      "ellmos-mermaid-lint": "201miles-mermaid-lint"
     }
   },
   "skills_repo": "open201miles/skills",
@@ -49,9 +54,10 @@
       "compatibility_note": "Hooks and command need Claude Code; Codex and Kimi through workflowhooker's own hook snippets."
     },
     {
-      "name": "ellmos-dev-quality",
+      "name": "201miles-dev-quality",
       "kind": "skills",
-      "version": "0.3.2",
+      "version": "0.4.0",
+      "skills_commit": "bbb3b464",
       "description": "Skills for systematic bug work, section-by-section merges, safe renames and pre-publication checks.",
       "examples": [
         "\"Run a systematic bug sweep over this repository and list the findings by area.\" (bugsweep)",
@@ -77,7 +83,11 @@
           "name": "zipper-merge"
         },
         {
-          "src": "skills/dev/repo-publish-check"
+          "src": "skills/dev/repo-publish-check",
+          "replace": {
+            "(`assets/banner*` or root `banner.*`)": "(in the `assets` folder or the repository root)",
+            "place it under `assets/banner.png` (or `banner.svg`) and": "place it in the `assets` folder and"
+          }
         },
         {
           "src": "skills/dev/migrate-rename",
@@ -101,9 +111,9 @@
       "compatibility_note": "Agent Skills format, usable by any Agent Skills client. No package installs."
     },
     {
-      "name": "ellmos-mermaid-lint",
+      "name": "201miles-mermaid-lint",
       "kind": "skills",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "skills_commit": "1a4e610a",
       "description": "Checks Mermaid blocks in Markdown with the real Mermaid parser and confirms on the GitHub page that they render.",
       "examples": [
@@ -133,9 +143,9 @@
       "compatibility_note": "Agent Skills format, usable by any Agent Skills client. Needs node and git and installs its npm dependencies (mermaid, jsdom, playwright-core) when run, so it is offered in this marketplace only and not in the Claude directory."
     },
     {
-      "name": "ellmos-decision-kit",
+      "name": "201miles-decision-kit",
       "kind": "skills",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "skills_commit": "1a4e610a",
       "description": "Skills to prepare, compare, sequence and sign off decisions: options with a clear recommendation, dependency maps and one-piece drafts.",
       "examples": [

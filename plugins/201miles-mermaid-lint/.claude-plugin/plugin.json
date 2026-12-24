@@ -1,0 +1,21 @@
+{
+  "name": "201miles-mermaid-lint",
+  "description": "Checks Mermaid blocks in Markdown with the real Mermaid parser and confirms on the GitHub page that they render.",
+  "version": "0.2.0",
+  "author": {
+    "name": "open201miles"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/open201miles/201miles-plugins",
+  "repository": "https://github.com/open201miles/201miles-plugins",
+  "keywords": [
+    "mermaid",
+    "markdown",
+    "diagrams",
+    "github",
+    "quality"
+  ],
+  "documentationUrl": "https://github.com/open201miles/201miles-plugins/tree/main/plugins/201miles-mermaid-lint",
+  "supportUrl": "https://open201miles.github.io/plugins.html#support",
+  "privacyPolicyUrl": "https://open201miles.github.io/plugins.html#privacy"
+}
