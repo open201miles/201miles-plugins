@@ -7,11 +7,9 @@
 **Language:** **English** | [Deutsch](README_de.md)
 
 [![CI](https://github.com/open201miles/201miles-plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/201miles-plugins/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-12%20passed-brightgreen)](#how-this-repository-is-built)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Claude Code Marketplace](https://img.shields.io/badge/Claude%20Code-Marketplace-blueviolet)](#ellmos-plugins)
 [![LLM Ready](https://img.shields.io/badge/LLM-SKILL.md%20%7C%20llms.txt-informational)](llms.txt)
-[![Verified](https://img.shields.io/badge/Verified-2026--11--18-lightgrey)](#how-this-repository-is-built)
 
 The **ellmos** Claude Code plugin marketplace: plugins from the ellmos ecosystem for mixed agent teams, workflow
 gates and reusable skills.
