@@ -14,11 +14,6 @@
     },
     {
       "src": "skills/dev/repo-publish-check",
-      "replace": {
-        "(`assets/banner*` or root `banner.*`)": "(in the `assets` folder or the repository root)",
-        "place it under `assets/banner.png` (or `banner.svg`) and": "place it in the `assets` folder and",
-        "(no unvetted `curl|sh` pipes, isolated environment": "(no unvetted remote install scripts, isolated environment"
-      },
       "exclude": [
         "CHANGELOG.md"
       ]

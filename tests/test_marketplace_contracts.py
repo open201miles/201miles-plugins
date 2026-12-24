@@ -69,7 +69,7 @@ def test_generated_skill_plugins_integrity() -> None:
 
         source_meta = _load_json(plugin_dir / "SOURCE.json")
         assert source_meta["skills_repo"] == catalog["skills_repo"]
-        assert source_meta["skills"] == entry["skills"]
+        assert source_meta["skills"] == [{k: v for k, v in s.items() if k != "replace"} for s in entry["skills"]]
 
         for skill in entry["skills"]:
             skill_name = skill.get("name") or Path(skill["src"]).name

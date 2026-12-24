@@ -198,8 +198,10 @@ command it describes; nothing is sent anywhere by the plugin itself. Privacy and
 MIT
 """)
     shutil.copy2(ROOT / "LICENSE", out / "LICENSE")
+    # without 'replace': it would carry the wording into the plugin that it takes out of the skill
+    origin = [{k: v for k, v in skill.items() if k != "replace"} for skill in entry["skills"]]
     write(out / "SOURCE.json", json.dumps({"skills_repo": "open201miles/skills", "commit": commit,
-                                           "skills": entry["skills"]}, indent=2) + "\n")
+                                           "skills": origin}, indent=2) + "\n")
     if not str(entry.get("compatibility", {}).get("claude_directory", "")).startswith("not submitted"):
         check_directory_types(out)
 
@@ -211,13 +213,14 @@ IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".svg"}
 IMAGE_NAME = re.compile(r"\.(png|jpe?g|gif|webp|ico|svg)\b|\bbanner\.\*", re.I)
 
 
+TEXT_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml"}
 FETCH_AND_RUN = re.compile(r"\b(curl|wget|iwr|irm)\b[^\n]{0,80}\|\s*(ba|z)?(sh|iex)\b", re.I)
 
 
 def check_directory_types(out: Path) -> None:
     """Fail the build when a plugin meant for the Claude directory contains a file the directory refuses."""
-    fetching = [p.relative_to(out).as_posix() for p in sorted(out.rglob("*.md"))
-                if FETCH_AND_RUN.search(p.read_text(encoding="utf-8"))]
+    fetching = [p.relative_to(out).as_posix() for p in sorted(out.rglob("*"))
+                if p.suffix.lower() in TEXT_SUFFIXES and FETCH_AND_RUN.search(p.read_text(encoding="utf-8"))]
     if fetching:  # finding RUNTIME_FETCH_EXEC of 24.12.2026, it also matches texts that warn against such a command
         raise SystemExit(f"{out.name}: names a download-and-run command in {', '.join(fetching)}. Reword it in "
                          "catalog.json (skill 'replace') or exclude the file.")
