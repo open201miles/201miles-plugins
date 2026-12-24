@@ -88,7 +88,7 @@ def test_gitignore_hardening_and_evals_exception() -> None:
         ".claude/",
         ".codex/",
         ".gemini/",
-        "!plugins/ellmos-decision-kit/evals/",
+        "!plugins/201miles-decision-kit/evals/",
     ):
         assert pattern in gi
 
@@ -127,9 +127,9 @@ def test_readme_bilingual_parity_and_banner_preserved() -> None:
         for plugin in (
             "ellmos-lock-master",
             "workflowhooker",
-            "ellmos-dev-quality",
-            "ellmos-mermaid-lint",
-            "ellmos-decision-kit",
+            "201miles-dev-quality",
+            "201miles-mermaid-lint",
+            "201miles-decision-kit",
         ):
             assert plugin in content
         assert "SKILL.md" in content

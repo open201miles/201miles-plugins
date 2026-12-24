@@ -117,7 +117,7 @@ def test_directory_icon_lives_in_claude_plugin_and_banner_lines_are_dropped(tmp_
     out = tmp_path / "plug"
     (out / "assets").mkdir(parents=True)
     (out / "assets" / "icon.png").write_bytes(b"old")  # leftover of an older build
-    fields = build.directory_fields("ellmos-dev-quality", out)
+    fields = build.directory_fields("201miles-decision-kit", out)
     assert fields["icon"] == "./.claude-plugin/icon.png"
     assert (out / ".claude-plugin" / "icon.png").is_file()
     assert not (out / "assets").exists()
@@ -131,6 +131,23 @@ def test_directory_icon_lives_in_claude_plugin_and_banner_lines_are_dropped(tmp_
     build.convert_skill(src, dst, "demo", "note", "open201miles/skills@x:demo")
     readme = (dst / "EN" / "README.md").read_text(encoding="utf-8")
     assert "banner" not in readme and "text" in readme
+
+
+def test_an_icon_next_to_a_text_that_names_an_image_stops_the_build(tmp_path: Path) -> None:
+    (tmp_path / "icon.png").write_bytes(b"x")
+    (tmp_path / "SKILL.md").write_text("no image named\n", encoding="utf-8")
+    build.check_directory_types(tmp_path)
+    (tmp_path / "SKILL.md").write_text("put it under `assets/banner.png`\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="names image files in SKILL.md"):
+        build.check_directory_types(tmp_path)
+
+
+def test_old_plugin_names_lead_to_the_new_ones() -> None:
+    marketplace = _load_json(ROOT / ".claude-plugin" / "marketplace.json")
+    names = {p["name"] for p in marketplace["plugins"]}
+    skills = ("dev-quality", "decision-kit", "mermaid-lint")
+    assert marketplace["renames"] == {f"ellmos-{n}": f"201miles-{n}" for n in skills}
+    assert set(marketplace["renames"].values()) <= names
 
 
 def test_built_plugins_have_no_assets_folder_and_no_banner_references() -> None:

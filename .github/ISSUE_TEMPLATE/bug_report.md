@@ -12,7 +12,7 @@ assignees: []
 A clear and concise description of what went wrong.
 
 **Affected plugin & client**
-- Plugin (e.g. `ellmos-lock-master`, `ellmos-dev-quality`, `ellmos-decision-kit`, `ellmos-mermaid-lint`, `workflowhooker`):
+- Plugin (e.g. `ellmos-lock-master`, `201miles-dev-quality`, `201miles-decision-kit`, `201miles-mermaid-lint`, `workflowhooker`):
 - Client / Runtime (Claude Code, Claude directory, Codex, Gemini/Antigravity, Kimi, BACH, Ocean):
 - OS & Python/Node version:
 
@@ -31,7 +31,7 @@ What you expected to happen.
 Kurze, präzise Beschreibung des Problems.
 
 **Betroffenes Plugin & Client**
-- Plugin (z. B. `ellmos-lock-master`, `ellmos-dev-quality`, `ellmos-decision-kit`, `ellmos-mermaid-lint`, `workflowhooker`):
+- Plugin (z. B. `ellmos-lock-master`, `201miles-dev-quality`, `201miles-decision-kit`, `201miles-mermaid-lint`, `workflowhooker`):
 - Client / Laufzeitumgebung (Claude Code, Claude Directory, Codex, Gemini/Antigravity, Kimi, BACH, Ocean):
 - Betriebssystem & Python-/Node-Version:
 

@@ -1,4 +1,4 @@
-"""Builds the ellmos marketplace from catalog.json.
+"""Builds the 201miles marketplace from catalog.json.
 
 - Skill plugins (kind "skills") are generated from a local clone of open201miles/skills: the English SKILL.en.md becomes
   SKILL.md, the frontmatter is reduced to the Agent Skills fields (name, description, license, compatibility,
@@ -28,8 +28,8 @@ SKIP_NAMES = re.compile(r"^(banner\.(png|svg|jpg|webp)|SKILL\.md|SKILL\.[a-z-]+\
 BANNER_LINE = re.compile(r"^\s*<img [^>]*banner[^>]*>\s*$", re.I)
 COMPAT_LABELS = {"claude_code": "Claude Code", "claude_directory": "Claude directory (claude.ai, Cowork)",
                  "codex": "Codex", "gemini_antigravity": "Gemini / Antigravity", "kimi": "Kimi",
-                 "bach": "BACH", "ocean": "Ocean"}
-PAGE = "https://ellmos-ai.github.io/plugins.html"
+                 "bach": "mile200 (BACH)", "ocean": "mile201"}
+PAGE = "https://open201miles.github.io/plugins.html"
 
 
 def directory_fields(name: str, out: Path) -> dict:
@@ -61,21 +61,25 @@ def split_frontmatter(text: str) -> tuple[dict, str]:
 
 
 def convert_skill(src: Path, dst: Path, name: str, compat_note: str, source_ref: str,
-                  exclude: tuple[str, ...] = ()) -> None:
+                  exclude: tuple[str, ...] = (), replace: dict[str, str] | None = None) -> None:
     main = src / "SKILL.en.md" if (src / "SKILL.en.md").exists() else src / "SKILL.md"
     meta, body = split_frontmatter(main.read_text(encoding="utf-8"))
     description = " ".join(str(meta.get("description", "")).split())
     if not description or len(description) > 1024:
         raise ValueError(f"{src}: description missing or longer than 1024 characters ({len(description)})")
-    metadata = {"ellmos-source": source_ref, "ellmos-version": str(meta.get("version", ""))}
+    metadata = {"201miles-source": source_ref, "201miles-version": str(meta.get("version", ""))}
     for key in ("category", "anthropic_compatible", "bach_compatible", "standalone"):
         if key in meta:
-            metadata[f"ellmos-{key.replace('_', '-')}"] = str(meta[key]).lower()
+            metadata[f"201miles-{key.replace('_', '-')}"] = str(meta[key]).lower()
     if meta.get("dependencies"):
-        metadata["ellmos-dependencies"] = json.dumps(meta["dependencies"], ensure_ascii=False)
+        metadata["201miles-dependencies"] = json.dumps(meta["dependencies"], ensure_ascii=False)
     front = {"name": name, "description": description, "license": "MIT",
              "compatibility": compat_note[:500], "metadata": metadata}
     body = "\n".join(line for line in body.split("\n") if not BANNER_LINE.match(line)).lstrip("\n")
+    for old, new in (replace or {}).items():  # wording the directory refuses, see check_directory_types()
+        if old not in body:
+            raise ValueError(f"{src}: text to replace not found: {old}")
+        body = body.replace(old, new)
     if dst.exists():
         shutil.rmtree(dst)
     for item in src.rglob("*"):
@@ -105,7 +109,7 @@ def skills_at(skills_repo: Path, pin: str, paths: list[str], dest: Path) -> str:
     """Extract the skill folders as they were at commit `pin` (catalog key "skills_commit"); returns the short sha.
 
     A plugin pinned this way keeps its content while other plugins follow the current skills repo. Used for
-    ellmos-decision-kit: newer decision-draw and decision-briefing ship scripts and templates the directory refuses."""
+    201miles-decision-kit: newer decision-draw and decision-briefing ship files the directory refuses."""
     archive = subprocess.run(["git", "-C", str(skills_repo), "archive", "--format=tar", pin, *paths],
                              capture_output=True, check=True).stdout
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
@@ -117,7 +121,7 @@ def skills_at(skills_repo: Path, pin: str, paths: list[str], dest: Path) -> str:
 def build_skill_plugin(entry: dict, skills_repo: Path, commit: str) -> None:
     out = ROOT / "plugins" / entry["name"]
     if entry.get("skills_commit"):
-        pinned = Path(tempfile.mkdtemp(prefix="ellmos-skills-"))
+        pinned = Path(tempfile.mkdtemp(prefix="201miles-skills-"))
         try:
             commit = skills_at(skills_repo, entry["skills_commit"], [s["src"] for s in entry["skills"]], pinned)
             return _build_skill_plugin(entry, pinned, commit, out)
@@ -135,10 +139,11 @@ def _build_skill_plugin(entry: dict, skills_repo: Path, commit: str, out: Path) 
         src = skills_repo / skill["src"]
         name = skill.get("name") or src.name
         convert_skill(src, skills_out / name, name, entry["compatibility_note"],
-                      f"open201miles/skills@{commit}:{skill['src']}", tuple(skill.get("exclude", ())))
+                      f"open201miles/skills@{commit}:{skill['src']}", tuple(skill.get("exclude", ())),
+                      skill.get("replace"))
         names.append(name)
     manifest = {"name": entry["name"], "description": entry["description"], "version": entry["version"],
-                "author": {"name": "ellmos-ai"}, "license": "MIT",
+                "author": {"name": "open201miles"}, "license": "MIT",
                 "homepage": "https://github.com/open201miles/201miles-plugins",
                 "repository": "https://github.com/open201miles/201miles-plugins", "keywords": entry["keywords"],
                 **directory_fields(entry["name"], out)}
@@ -186,10 +191,18 @@ MIT
 # What the Claude directory accepts from organizations that are not Verified (refusal of 07.11.2026):
 # Markdown, text, JSON, YAML and these images; LICENSE as license text; nothing that starts with #!.
 DIRECTORY_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".svg"}
+IMAGE_NAME = re.compile(r"\.(png|jpe?g|gif|webp|ico|svg)\b|\bbanner\.\*", re.I)
 
 
 def check_directory_types(out: Path) -> None:
     """Fail the build when a plugin meant for the Claude directory contains a file the directory refuses."""
+    images = [p for p in out.rglob("*") if p.suffix.lower() in IMAGE_SUFFIXES]
+    named = [p.relative_to(out).as_posix() for p in sorted(out.rglob("*.md"))
+             if IMAGE_NAME.search(p.read_text(encoding="utf-8"))]
+    if images and named:  # refusal of 06.12.2026: the icon counts as an unchecked image once a text names an image file
+        raise SystemExit(f"{out.name}: has an image and names image files in {', '.join(named)}. Reword the "
+                         "text in catalog.json (skill 'replace') or leave the icon out.")
     bad = [p.relative_to(out).as_posix() for p in sorted(out.rglob("*")) if p.is_file()
            and ((p.suffix.lower() not in DIRECTORY_SUFFIXES and p.name != "LICENSE")
                 or p.read_bytes()[:2] == b"#!")]
@@ -207,7 +220,7 @@ def build_mcp_plugin(entry: dict) -> None:
     if authored.exists():
         shutil.copytree(authored, out)
     manifest = {"name": entry["name"], "description": entry["description"], "version": entry["version"],
-                "author": {"name": "ellmos-ai"}, "license": "MIT", "homepage": entry["homepage"],
+                "author": {"name": "open201miles"}, "license": "MIT", "homepage": entry["homepage"],
                 "repository": entry["homepage"], "keywords": entry["keywords"], "userConfig": entry["userConfig"]}
     write(out / ".claude-plugin" / "plugin.json", json.dumps(manifest, indent=2) + "\n")
     write(out / ".mcp.json", json.dumps({"mcpServers": entry["mcpServers"]}, indent=2) + "\n")

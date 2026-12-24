@@ -1,8 +1,13 @@
 {
   "name": "ellmos",
-  "description": "Plugins from the ellmos ecosystem: coordination for mixed agent teams, workflow gates and reusable skills.",
+  "description": "Plugins from open201miles: coordination for mixed agent teams, workflow gates and reusable skills.",
   "owner": {
-    "name": "ellmos-ai"
+    "name": "open201miles"
+  },
+  "renames": {
+    "ellmos-dev-quality": "201miles-dev-quality",
+    "ellmos-decision-kit": "201miles-decision-kit",
+    "ellmos-mermaid-lint": "201miles-mermaid-lint"
   },
   "plugins": [
     {
@@ -24,18 +29,18 @@
       "description": "Workflow gates that measure the project state: closing gate with one rework round, drift and scope warnings."
     },
     {
-      "name": "ellmos-dev-quality",
-      "source": "./plugins/ellmos-dev-quality",
+      "name": "201miles-dev-quality",
+      "source": "./plugins/201miles-dev-quality",
       "description": "Skills for systematic bug work, section-by-section merges, safe renames and pre-publication checks."
     },
     {
-      "name": "ellmos-mermaid-lint",
-      "source": "./plugins/ellmos-mermaid-lint",
+      "name": "201miles-mermaid-lint",
+      "source": "./plugins/201miles-mermaid-lint",
       "description": "Checks Mermaid blocks in Markdown with the real Mermaid parser and confirms on the GitHub page that they render."
     },
     {
-      "name": "ellmos-decision-kit",
-      "source": "./plugins/ellmos-decision-kit",
+      "name": "201miles-decision-kit",
+      "source": "./plugins/201miles-decision-kit",
       "description": "Skills to prepare, compare, sequence and sign off decisions: options with a clear recommendation, dependency maps and one-piece drafts."
     }
   ]

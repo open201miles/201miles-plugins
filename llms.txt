@@ -15,17 +15,17 @@
 
 - `ellmos-lock-master` (external, `open201miles/lock-master`, pinned `v1.9.0` @ `d11333eaba683a84491d29018b31ef7cfe966ed9`): File-based locks (`LOCK*.txt`) for mixed agent teams.
 - `workflowhooker` (external, `open201miles/workflowhooker`): Closing workflow gate with rework round, drift, and scope warnings.
-- `ellmos-dev-quality` (`v0.3.1`, `./plugins/ellmos-dev-quality`): `bugsweep`, `bugfix-protocol`, `zipper-merge`, `repo-publish-check`, `migrate-rename`, `dev-cycle`.
-- `ellmos-mermaid-lint` (`v0.1.0`, `./plugins/ellmos-mermaid-lint`): `mermaid-lint` (marketplace only, installs `mermaid`, `jsdom`, `playwright-core` when run).
-- `ellmos-decision-kit` (`v0.2.0`, `./plugins/ellmos-decision-kit`): `decide`, `decision-briefing`, `decision-shot`, `decision-path`, `decision-draw`.
+- `201miles-dev-quality` (`v0.3.1`, `./plugins/201miles-dev-quality`): `bugsweep`, `bugfix-protocol`, `zipper-merge`, `repo-publish-check`, `migrate-rename`, `dev-cycle`.
+- `201miles-mermaid-lint` (`v0.1.0`, `./plugins/201miles-mermaid-lint`): `mermaid-lint` (marketplace only, installs `mermaid`, `jsdom`, `playwright-core` when run).
+- `201miles-decision-kit` (`v0.2.0`, `./plugins/201miles-decision-kit`): `decide`, `decision-briefing`, `decision-shot`, `decision-path`, `decision-draw`.
 
 ## Install & Verify
 
 ```text
 /plugin marketplace add open201miles/201miles-plugins
 /plugin install ellmos-lock-master@ellmos
-/plugin install ellmos-dev-quality@ellmos
-/plugin install ellmos-decision-kit@ellmos
+/plugin install 201miles-dev-quality@ellmos
+/plugin install 201miles-decision-kit@ellmos
 ```
 
 ## Development & Verification Commands

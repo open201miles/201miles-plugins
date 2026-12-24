@@ -22,8 +22,8 @@ htmlcov/
 # Node / Eval Runtime
 node_modules/
 plugins/*/evals/*
-!plugins/ellmos-decision-kit/evals/
-!plugins/ellmos-decision-kit/evals/**
+!plugins/201miles-decision-kit/evals/
+!plugins/201miles-decision-kit/evals/**
 evals/*/results/
 
 # Multi-Host Sync, Locks & Agent State
