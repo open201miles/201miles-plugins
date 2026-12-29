@@ -19,8 +19,8 @@
       "source": {
         "source": "github",
         "repo": "open201miles/lock-master",
-        "ref": "v1.11.0",
-        "sha": "a01129ccd7e232df32e309b539171e0144330102"
+        "ref": "v1.12.0",
+        "sha": "febe312f3b54d9214d2420a0a4dc9effd7922712"
       },
       "description": "File-based locks for mixed agent teams: hooks block edits and pushes a foreign lock covers; /lock, /unlock, /locks.",
       "compatibility": {
