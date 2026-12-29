@@ -59,7 +59,7 @@ Read https://raw.githubusercontent.com/open201miles/201miles-plugins/main/llms.t
 
 Security-critical plugins that intercept file edits and git commands (such as `ellmos-lock-master`) MUST NOT float on unpinned branches or mutable heads. In `catalog.json` and `.claude-plugin/marketplace.json`, these plugins are pinned to both an explicit tag reference and the exact commit SHA:
 
-- **Current Pin:** `ellmos-lock-master` is pinned to `ref: "v1.11.0"` (`sha: "a01129ccd7e232df32e309b539171e0144330102"`).
+- **Current Pin:** `ellmos-lock-master` is pinned to `ref: "v1.12.0"` (`sha: "febe312f3b54d9214d2420a0a4dc9effd7922712"`).
 
 ### Mandatory Process for Bumping a Pin
 
